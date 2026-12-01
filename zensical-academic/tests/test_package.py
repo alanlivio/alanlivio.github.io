@@ -40,8 +40,10 @@ def test_templates_exist(pkg_dir):
         "cv.tex",
         "opensource.html",
         "projects.html",
+        "team.html",
         "partials/render_cards.html",
         "partials/render_github_stars_forks.html",
+        "partials/render_team.html",
     ]
     for rel_path in expected_files:
         file_path = pkg_dir / rel_path
@@ -242,3 +244,62 @@ def test_markdown_extension_registers_section_anchors():
     html = md.convert("Intro text")
     assert '<div id="phd-assigned-projects"></div>' in html
     assert '<div id="ug-projects"></div>' in html
+
+
+def test_markdown_extension_expands_news_list_from_blog_posts(tmp_path):
+    from markdown import Markdown
+    from markdown.preprocessors import Preprocessor
+
+    docs_dir = tmp_path / "docs"
+    posts_dir = docs_dir / "news" / "posts"
+    nested_dir = posts_dir / "2026-07-event"
+    nested_dir.mkdir(parents=True)
+    (docs_dir / "news" / "index.md").write_text("---\ntitle: News\n---\n", encoding="utf-8")
+
+    (posts_dir / "2025-10-old.md").write_text(
+        "---\ndate: 2025-10-01\n---\n\n# Older Post\n",
+        encoding="utf-8",
+    )
+    (nested_dir / "index.md").write_text(
+        "---\ndate: 2026-07-20\n---\n\n# Newer Event\n",
+        encoding="utf-8",
+    )
+    (posts_dir / "2026-11-draft.md").write_text(
+        "---\ndate: 2026-11-01\ndraft: true\n---\n\n# Hidden Draft\n",
+        encoding="utf-8",
+    )
+
+    class DummyContextPreprocessor(Preprocessor):
+        name = "rendering_context"
+
+        def __init__(self, md):
+            super().__init__(md)
+            self.page = type(
+                "DummyPage",
+                (),
+                {"meta": {"news": {"limit": 5}}, "path": "index.md"},
+            )()
+            self.config = {
+                "docs_dir": str(docs_dir),
+                "plugins": {"blogs": [{"name": "blog", "config": {"blog_dir": "news"}}]},
+            }
+
+        def run(self, lines):
+            return lines
+
+    md = Markdown(extensions=[zensical_academic.makeExtension()])
+    md.preprocessors.register(DummyContextPreprocessor(md), "rendering_context", 0)
+    html = md.convert("## News\n")
+    assert "<h2>News</h2>" in html
+    assert "Newer Event" in html
+    assert "Older Post" in html
+    assert "Hidden Draft" not in html
+    assert html.index("Newer Event") < html.index("Older Post")
+    assert 'href="news/posts/2026-07-event/index.md"' in html
+    assert 'href="news/posts/2025-10-old.md"' in html
+    assert 'href="news/index.md"' in html
+    assert "<strong>Jul 2026</strong>" in html
+    assert "<strong>Oct 2025</strong>" in html
+
+    html_heading = md.convert("## News\n\nCustom footer.\n")
+    assert html_heading.index("Newer Event") < html_heading.index("Custom footer.")

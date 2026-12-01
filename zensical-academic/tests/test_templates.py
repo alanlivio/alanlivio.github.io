@@ -338,3 +338,203 @@ def test_projects_template_render(env):
     assert 'id="phd-self-funded-available-projects"' in output
     assert 'id="msc-projects"' in output
     assert 'id="ug-projects"' in output
+
+
+def test_render_team_partial(env):
+    template = env.get_template("partials/render_team.html")
+    render_fn = getattr(template.module, "render_team")
+
+    members = [
+        {
+            "name": "Dr. Jane Doe",
+            "role": "Principal Investigator",
+            "bio": "Computer Vision & AI",
+            "photo": "assets/team/jane.jpg",
+            "url": "https://janedoe.example.edu",
+            "social": [
+                {
+                    "title": "e-mail",
+                    "link": "mailto:jane@example.edu",
+                    "icon": "fontawesome/solid/envelope",
+                },
+                {
+                    "title": "github",
+                    "link": "https://github.com/janedoe",
+                },
+                {
+                    "title": "scholar",
+                    "link": "https://scholar.google.com/citations?user=123",
+                },
+            ],
+        },
+        {
+            "name": "Alex Smith",
+            "role": "PhD Candidate",
+            "social": [
+                {
+                    "title": "linkedin",
+                    "url": "https://linkedin.com/in/alexsmith",
+                }
+            ],
+        },
+    ]
+
+    output = render_fn(members)
+    assert 'class="team-grid"' in output
+    assert 'class="team-avatar-wrapper"' in output
+    assert 'src="assets/team/jane.jpg"' in output
+    assert "alt=" not in output
+    assert "Dr. Jane Doe" in output
+    assert "Principal Investigator" in output
+    assert "Computer Vision & AI" in output
+    assert "https://janedoe.example.edu" in output
+    assert "mailto:jane@example.edu" in output
+    assert "https://github.com/janedoe" in output
+    assert "https://scholar.google.com/citations?user=123" in output
+    assert "Alex Smith" in output
+    assert 'class="team-avatar-placeholder"' in output
+    assert "https://linkedin.com/in/alexsmith" in output
+    assert 'class="mock-icon"' in output
+
+
+def test_render_team_partial_empty(env):
+    template = env.get_template("partials/render_team.html")
+    render_fn = getattr(template.module, "render_team")
+    output = render_fn([])
+    assert 'class="team-grid"' in output
+    assert 'class="team-member"' not in output
+
+
+def test_team_template_render_sections(env):
+    template = env.get_template("team.html")
+    meta = {
+        "sections": [
+            {
+                "title": "Faculty",
+                "description": "Principal investigators leading the lab.",
+                "members": [
+                    {
+                        "name": "Dr. Jane Doe",
+                        "role": "Lab Director",
+                        "photo": "assets/team/jane.jpg",
+                        "social": [
+                            {
+                                "title": "github",
+                                "link": "https://github.com/janedoe",
+                                "icon": "fontawesome/brands/github",
+                            },
+                            {
+                                "title": "orcid",
+                                "link": "https://orcid.org/0000-0000-0000-0000",
+                            },
+                        ],
+                    }
+                ],
+            },
+            {
+                "title": "PhD Students",
+                "members": [
+                    {
+                        "name": "Sam Patel",
+                        "role": "PhD Researcher",
+                        "photo": "https://example.com/sam.jpg",
+                        "social": [
+                            {
+                                "title": "website",
+                                "link": "https://sampatel.example.com",
+                            }
+                        ],
+                    }
+                ],
+            },
+        ]
+    }
+    context = {
+        "page": DummyPage(
+            url="team/",
+            title="Lab Team",
+            content='<p>Welcome to our research group.</p><div id="faculty"></div><div id="phd-students"></div>',
+            meta=meta,
+        ),
+        "config": {"theme": {"features": []}},
+    }
+    output = template.render(context)
+    assert "<h1>Lab Team</h1>" in output
+    assert "Welcome to our research group." in output
+    assert '<div id="faculty"></div>' not in output
+    assert '<div id="phd-students"></div>' not in output
+    assert '<h2 id="faculty">Faculty</h2>' in output
+    assert '<h2 id="phd-students">PhD Students</h2>' in output
+    assert "Principal investigators leading the lab." in output
+    assert 'data-md-type="toc"' in output
+    assert 'href="#faculty"' in output
+    assert 'href="#phd-students"' in output
+    assert "Dr. Jane Doe" in output
+    assert "Sam Patel" in output
+    assert "https://example.com/sam.jpg" in output
+    assert "https://orcid.org/0000-0000-0000-0000" in output
+    assert "https://sampatel.example.com" in output
+
+
+def test_team_template_render_flat_members(env):
+    template = env.get_template("team.html")
+    meta = {
+        "members": [
+            {
+                "name": "Dr. Ada Lovelace",
+                "role": "Lead Scientist",
+                "photo": "assets/team/ada.jpg",
+                "social": [
+                    {
+                        "title": "github",
+                        "link": "https://github.com/ada",
+                    }
+                ],
+            }
+        ]
+    }
+    context = {
+        "page": DummyPage(url="team/", title="Team", content="", meta=meta),
+        "config": {},
+    }
+    output = template.render(context)
+    assert "<h1>Team</h1>" in output
+    assert "Dr. Ada Lovelace" in output
+    assert "Lead Scientist" in output
+    assert "https://github.com/ada" in output
+    assert 'data-md-type="toc"' not in output
+
+
+def test_team_template_render_from_config(env):
+    template = env.get_template("team.html")
+    context = {
+        "page": DummyPage(url="team/", title="Our Team", content="", meta={}),
+        "config": {
+            "extra": {
+                "academic": {
+                    "team": [
+                        {
+                            "title": "Core Members",
+                            "members": [
+                                {
+                                    "name": "Alan Turing",
+                                    "role": "Researcher",
+                                    "photo": "assets/team/alan.jpg",
+                                    "social": [
+                                        {
+                                            "title": "scholar",
+                                            "link": "https://scholar.google.com/citations?user=turing",
+                                        }
+                                    ],
+                                }
+                            ],
+                        }
+                    ]
+                }
+            }
+        },
+    }
+    output = template.render(context)
+    assert '<h2 id="core-members">Core Members</h2>' in output
+    assert "Alan Turing" in output
+    assert "https://scholar.google.com/citations?user=turing" in output
