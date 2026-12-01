@@ -86,8 +86,10 @@ def test_zensical_toml_points_to_zensical_academic(config, theme_dir, website_di
         "cv.html",
         "opensource.html",
         "projects.html",
+        "team.html",
         "partials/render_cards.html",
         "partials/render_github_stars_forks.html",
+        "partials/render_team.html",
     ]
     for template_name in required_templates:
         template_path = theme_dir / template_name
@@ -216,7 +218,9 @@ def test_docs_home_uses_academic_template(website_dir):
     meta, body = parse_frontmatter(website_dir, "docs/index.md")
     assert meta.get("title") == "About"
     assert meta.get("template") == "about.html"
+    assert meta.get("news")
     assert "## News" in body
+    assert "<!-- NEWS_LIST -->" not in body
 
 
 def test_docs_cv_uses_academic_template(website_dir):
@@ -303,3 +307,62 @@ def test_cv_template_renders_website_researcher_config(config, jinja_env, websit
     for cert in config["project"]["extra"]["academic"]["certificates"]:
         assert cert["name"] in output
         assert cert["path"] in output
+
+
+def test_docs_team_uses_academic_template(website_dir):
+    meta, body = parse_frontmatter(website_dir, "docs/team.md")
+    assert meta.get("title") == "Team"
+    assert meta.get("template") == "team.html"
+    assert "sections" in meta
+    assert len(meta["sections"]) >= 1
+    assert "projects/index.md" in body
+
+
+def test_team_template_renders_website_phd_students(config, jinja_env, website_dir):
+    template = jinja_env.get_template("team.html")
+    meta, body = parse_frontmatter(website_dir, "docs/team.md")
+    context = {
+        "config": config["project"],
+        "page": DummyPage(
+            url="team/",
+            title=meta.get("title", ""),
+            content=body,
+            meta=meta,
+        ),
+    }
+    output = template.render(context)
+    assert "PhD Students" in output
+    assert "Benjamin Parkinson" in output
+    assert "Benjamin Aitken" in output
+    assert "projects/phd_active/bio-graphs/" in output
+    assert "projects/phd_active/cv-pollinators/" in output
+    assert "alt=" not in output
+
+
+def test_docs_news_uses_zensical_blog_plugin(config, website_dir):
+    plugins = config["project"].get("plugins", {})
+    assert "blog" in plugins
+    assert plugins["blog"].get("blog_dir") == "news"
+
+    news_index = website_dir / "docs" / "news" / "index.md"
+    assert news_index.is_file()
+    meta, _ = parse_frontmatter(website_dir, "docs/news/index.md")
+    assert meta.get("title") == "News"
+
+    authors_file = website_dir / "docs" / "news" / ".authors.yml"
+    assert authors_file.is_file()
+    authors_data = yaml.safe_load(authors_file.read_text(encoding="utf-8"))
+    assert "alan" in authors_data.get("authors", {})
+
+    assert not (website_dir / "docs" / "blog").exists()
+    posts_dir = website_dir / "docs" / "news" / "posts"
+    post_files = sorted(posts_dir.rglob("*.md"))
+    assert len(post_files) >= 5
+    for post_file in post_files:
+        post_meta, _ = parse_frontmatter(
+            website_dir, str(post_file.relative_to(website_dir))
+        )
+        assert "date" in post_meta
+        categories = [c.lower() for c in post_meta.get("categories", [])]
+        assert "publication" not in categories
+        assert "publications" not in categories

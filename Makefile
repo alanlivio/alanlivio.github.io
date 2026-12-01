@@ -27,7 +27,7 @@ docs/assets/pdfs/cv.pdf: zensical.toml
 	python -m zensical_academic cv.pdf
 
 site: docs/assets/pdfs/cv.pdf
-	python -m zensical build
+	python -m zensical build --clean
 
 serve: docs/assets/pdfs/cv.pdf
 	python -m zensical serve

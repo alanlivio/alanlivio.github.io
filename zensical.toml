@@ -9,6 +9,33 @@ edit_uri = "edit/master/docs"
 repo_url = "https://github.com/alanlivio/alanlivio.github.io"
 remote_branch = "gh-pages"
 copyright = "Creative Commons"
+nav = [
+    "index.md",
+    { "News" = ["news/index.md"] },
+    "cv.md",
+    "opensource.md",
+    "team.md",
+    "tips.md",
+    { "Projects" = [
+        "projects/index.md",
+        "projects/phd_active/bio-graphs/index.md",
+        "projects/phd_active/cv-pollinators/index.md",
+        "projects/phd_available/cv-geoflares/index.md",
+        "projects/phd_available/genai-heritage/index.md",
+        "projects/phd_available/genai-movie-characters/index.md",
+        "projects/phd_available/llm-reliability/index.md",
+        "projects/phd_available/llm-weather-forecast/index.md",
+        "projects/phd_available/vv-user-prediction/index.md",
+        "projects/msc/cv-biodiversity/index.md",
+        "projects/msc/cv-heritage/index.md",
+        "projects/msc/vv-bii/index.md",
+        "projects/msc/vv-user-prediction/index.md",
+        "projects/ug/ar-museum/index.md",
+        "projects/ug/genai-academic/index.md",
+        "projects/ug/genai-multiagent/index.md",
+        "projects/ug/vr-african-museum/index.md",
+    ] },
+]
 
 [project.extra.analytics]
 provider = "google"
@@ -34,7 +61,7 @@ applications = [
     "Trustworthy AI",
     "TV Systems",
 ]
-shortbio = "I am Computer Science Lecturer since 2024 at University of Reading. Previously, I was a postdoc at University College London (UCL) in 2021, working on immersive media. I completed my PhD in 2017 and worked as postdoc both at PUC-Rio (Brazil), contributing to Media Industry standards (ITU-T SG16, SBTVD) and working on video understanding. Since my PhD, I am an active member on events related to the ACM SIG-Multimedia community (ACM MM, MMSys, IMX, QoMex, WebMedia). My research interests lie on Artificial Intelligence (AI), Computer Vision, and GenAI methods. At UoR, I am applying such AI in multidisciplinary research in Digital Humanities (collaboration with MERL, Ure, Synthetic Media), climate (Meteorology) and biodiversity (collaboration with National History Museum).<br><br>Note: I am actively looking for students to work with. Please access my list of proposed projects (UG, MSc, PhD) at https://alanlivio.github.io/projects and contact me at a.guedes@reading.ac.uk."
+shortbio = "I am Computer Science Lecturer since 2024 at University of Reading. Previously, I was a postdoc at University College London (UCL) in 2021, working on immersive media. I got my PhD in 2017 and was as postdoc at PUC-Rio, contributing to Media Industry standards (ITU-T SG16, SBTVD) and working on video understanding. Since my PhD, I am an active member on events related to the ACM SIG-Multimedia community (ACM MM, MMSys, IMX, QoMex, WebMedia). My research interests lie on Computer Vision and GenAI methods. At UoR, I am applying such AI methods in multidisciplinary research in Digital Humanities (MERL, Ure, Synthetic Media), climate (Meteorology) and biodiversity (Natural History Museum).<br><br>Note: I am actively looking for students to work with. Please access my list of proposed projects (UG, MSc, PhD) at https://alanlivio.github.io/projects and contact me at a.guedes@reading.ac.uk."
 clipping = [
     "https://www.rnp.br/en/rnp-and-microsoft-challenge-artificial-intelligence",
     "http://www.inf.puc-rio.br/blog/noticia/noticia/pesquisadores-do-telemidia-lab-publicam-artigo-sobre-nova-versao-do-ginga",
@@ -511,9 +538,19 @@ link = "https://orcid.org/0000-0003-0110-9975"
 icon = "fontawesome/brands/orcid"
 title = "orcid"
 
+[project.plugins.blog]
+blog_dir = "news"
+archive_name = "By Year"
+categories_name = "By Category"
+
 [project.plugins.redirects.redirect_maps]
-"blog/2024/04.md" = "blog/2024/research-vision/index.md"
-"blog/2025/climate unreal/index.md" = "blog/2025/climate-unreal/index.md"
+"blog/index.md" = "news/index.md"
+"blog/2024/04.md" = "news/posts/2024-04-research-vision.md"
+"blog/2024/research-vision/index.md" = "news/posts/2024-04-research-vision.md"
+"blog/2025/climate unreal/index.md" = "news/posts/2025-06-climate-unreal/index.md"
+"blog/2025/climate-unreal/index.md" = "news/posts/2025-06-climate-unreal/index.md"
+"blog/2026/DHOXSS/index.md" = "news/posts/2026-07-dhoxss/index.md"
+"blog/2026/new-academic-year/index.md" = "news/posts/2026-09-new-academic-year.md"
 "projects/openings/index.md" = "projects/index.md"
 
 [project.theme]
