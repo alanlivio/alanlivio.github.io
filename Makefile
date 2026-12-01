@@ -17,11 +17,11 @@ help:
 		"  clean    Clean build artifacts and cache files"
 
 deps:
-	python -m pip install -e ".[dev]" -e ./zensical-academic
+	python -m pip install -e ".[dev]"
 	python -c "import shutil, sys; shutil.which('latexmk') or sys.exit('TeX Live is not installed. Please install TeX Live.')"
 
 test:
-	python -m pytest
+	python -m zensical_academic test
 
 docs/assets/pdfs/cv.pdf: zensical.toml
 	python -m zensical_academic cv.pdf
@@ -39,4 +39,4 @@ clean:
 	rm -f docs/assets/pdfs/*
 	rm -rf site
 	rm -rf .cache
-	rm -rf dist build ./*.egg-info zensical-academic/*.egg-info
+	rm -rf dist build ./*.egg-info

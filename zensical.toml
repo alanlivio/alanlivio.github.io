@@ -62,6 +62,7 @@ applications = [
     "TV Systems",
 ]
 shortbio = "I am Computer Science Lecturer since 2024 at University of Reading. Previously, I was a postdoc at University College London (UCL) in 2021, working on immersive media. I got my PhD in 2017 and was as postdoc at PUC-Rio, contributing to Media Industry standards (ITU-T SG16, SBTVD) and working on video understanding. Since my PhD, I am an active member on events related to the ACM SIG-Multimedia community (ACM MM, MMSys, IMX, QoMex, WebMedia). My research interests lie on Computer Vision and GenAI methods. At UoR, I am applying such AI methods in multidisciplinary research in Digital Humanities (MERL, Ure, Synthetic Media), climate (Meteorology) and biodiversity (Natural History Museum).<br><br>Note: I am actively looking for students to work with. Please access my list of proposed projects (UG, MSc, PhD) at https://alanlivio.github.io/projects and contact me at a.guedes@reading.ac.uk."
+publications_summary = '\href{https://scholar.google.com/citations?user=1bEOmkUAAAAJ}{Google Scholar} shows 50+ published papers, 160+ citations, h-index 7. See below recent and selected publications.'
 clipping = [
     "https://www.rnp.br/en/rnp-and-microsoft-challenge-artificial-intelligence",
     "http://www.inf.puc-rio.br/blog/noticia/noticia/pesquisadores-do-telemidia-lab-publicam-artigo-sobre-nova-versao-do-ginga",
@@ -563,8 +564,7 @@ features = [
 nav_style = "dark"
 locale = "en"
 favicon = "assets/favicon.svg"
-custom_dir = "zensical-academic/zensical_academic"
-name = "material"
+name = "academic"
 
 [[project.theme.palette]]
 accent = "indigo"

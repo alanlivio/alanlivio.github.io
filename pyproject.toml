@@ -9,31 +9,13 @@ description = "Personal researcher CV website generated with Zensical"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
-    "zensical>=0.1.0",
-    "pyyaml",
-    "jinja2",
-    "pylatex",
+    "zensical-academic>=0.1.0",
 ]
 
 [project.optional-dependencies]
 dev = [
-    "pytest",
     "black",
 ]
 
-[project.entry-points."mkdocs.themes"]
-academic = "zensical_academic"
-zensical-academic = "zensical_academic"
-
-[tool.setuptools.packages.find]
-where = ["zensical-academic"]
-include = ["zensical_academic*"]
-
-[tool.setuptools.package-data]
-zensical_academic = ["*.html", "**/*.html", "*.tex", "css/*.css", "js/*.js", "mkdocs_theme.yml"]
-
-
-[tool.pytest.ini_options]
-testpaths = ["tests", "zensical-academic/tests"]
-pythonpath = ["zensical-academic", "."]
-addopts = "--import-mode=importlib"
+[tool.setuptools]
+py-modules = []
