@@ -9,7 +9,7 @@ description = "Personal researcher CV website generated with Zensical"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
-    "zensical-academic>=0.1.0",
+    "zensical-academic>=0.1.1",
 ]
 
 [project.optional-dependencies]

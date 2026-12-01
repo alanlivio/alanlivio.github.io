@@ -564,7 +564,7 @@ features = [
 nav_style = "dark"
 locale = "en"
 favicon = "assets/favicon.svg"
-name = "academic"
+name = "zensical-academic"
 
 [[project.theme.palette]]
 accent = "indigo"
